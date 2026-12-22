@@ -1,0 +1,54 @@
+SDK integration patch v1.01: Linux shared FFmpeg (adds EXPORT rexglueTargets to the install rule)
+Author: dcmpbass
+
+--- a/thirdparty/CMakeLists.txt
++++ b/thirdparty/CMakeLists.txt
+@@ -402,6 +402,14 @@
+ #=============================================================================
+ 
+ set(FFMPEG_DIR "${CMAKE_CURRENT_SOURCE_DIR}/FFmpeg")
++option(REXGLUE_FFMPEG_SHARED "Use replaceable FFmpeg shared libraries" OFF)
++set(_ffmpeg_library_type STATIC)
++if (REXGLUE_FFMPEG_SHARED)
++  if (NOT CMAKE_SYSTEM_NAME STREQUAL "Linux" OR NOT IS_X86_64)
++    message(FATAL_ERROR "The FFmpeg shared-library configuration targets Linux x86-64")
++  endif ()
++  set(_ffmpeg_library_type SHARED)
++endif ()
+ 
+ # Overlay generated FFmpeg list files
+ set(FFMPEG_OVERLAY_SRC_DIR "${CMAKE_CURRENT_SOURCE_DIR}/ffmpeg-overlay")
+@@ -441,7 +449,7 @@
+ 
+ # libavutil - FFmpeg utility library (must build first)
+ add_library(
+-  libavutil STATIC
++  libavutil ${_ffmpeg_library_type}
+   ${FFMPEG_DIR}/libavutil/adler32.c
+   ${FFMPEG_DIR}/libavutil/aes.c
+   ${FFMPEG_DIR}/libavutil/aes_ctr.c
+@@ -553,7 +561,7 @@
+ 
+ # libavcodec - FFmpeg codec library (depends on libavutil)
+ add_library(
+-  libavcodec STATIC
++  libavcodec ${_ffmpeg_library_type}
+   ${FFMPEG_DIR}/libavcodec/ac3_parser.c
+   ${FFMPEG_DIR}/libavcodec/adts_parser.c
+   ${FFMPEG_DIR}/libavcodec/allcodecs.c
+@@ -686,3 +694,15 @@
+              VISIBILITY_INLINES_HIDDEN ON
+              FOLDER "thirdparty/FFmpeg"
+ )
++
++if (REXGLUE_FFMPEG_SHARED)
++  find_package(Threads REQUIRED)
++  target_link_libraries(libavutil PRIVATE m Threads::Threads)
++  target_link_libraries(libavcodec PRIVATE m Threads::Threads)
++  target_link_options(libavutil PRIVATE "LINKER:--no-undefined")
++  target_link_options(libavcodec PRIVATE "LINKER:--no-undefined")
++  set_target_properties(libavutil libavcodec PROPERTIES C_VISIBILITY_PRESET default)
++  set_target_properties(libavutil PROPERTIES OUTPUT_NAME avutil SOVERSION 56)
++  set_target_properties(libavcodec PROPERTIES OUTPUT_NAME avcodec SOVERSION 58)
++  install(TARGETS libavutil libavcodec EXPORT rexglueTargets LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR})
++endif ()

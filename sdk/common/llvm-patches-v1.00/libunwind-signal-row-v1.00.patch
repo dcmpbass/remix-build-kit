@@ -1,0 +1,20 @@
+--- a/libunwind/src/UnwindCursor.hpp
++++ b/libunwind/src/UnwindCursor.hpp
+@@ -1050,9 +1050,15 @@
+   bool getInfoFromDwarfSection(pint_t pc, const UnwindInfoSections &sects,
+                                             uint32_t fdeSectionOffsetHint=0);
+   int stepWithDwarfFDE(bool stage2) {
++    pint_t pc = (pint_t)this->getReg(UNW_REG_IP);
++    // The row lookup takes a return address and skips a row that starts exactly
++    // there. After a signal the IP is the next instruction to run, so a row that
++    // starts at it already applies (see setInfoBasedOnIPRegister).
++    if (_isSignalFrame)
++      ++pc;
+     return DwarfInstructions<A, R>::stepWithDwarf(
+-        _addressSpace, (pint_t)this->getReg(UNW_REG_IP),
+-        (pint_t)_info.unwind_info, _registers, _isSignalFrame, stage2);
++        _addressSpace, pc, (pint_t)_info.unwind_info, _registers,
++        _isSignalFrame, stage2);
+   }
+ #endif
+ 

@@ -1,0 +1,15 @@
+--- a/include/rex/platform/thread.h	2026-12-05 07:19:34.806579722 -0500
++++ b/include/rex/platform/thread.h	2026-12-05 07:19:34.807989905 -0500
+@@ -352,8 +352,10 @@
+ 
+ namespace rex {
+ 
+-/** Unwinds a thread that runs recompiled code to its entry when it stops or exits. */
+-struct ThreadStop {
++/** Unwinds a thread that runs recompiled code to its entry when it stops or exits. Default
++ * visibility gives every shared library one type identity, so a stop thrown in one module (for
++ * example an inline call.h check in XAM or the title) matches the catch in the kernel. */
++struct REX_API ThreadStop {
+   i32 exit_code = 0;
+ };
+ 

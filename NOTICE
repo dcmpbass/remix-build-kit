@@ -1,0 +1,74 @@
+remix-build-kit NOTICE v1.00
+
+The kit is a collection of separate programs and libraries. Each one keeps its
+own licence. This file names them. The full texts are in the kit archive, in
+licenses/ and sdk/licenses/.
+
+UNOFFICIAL AND MODIFIED. The kit contains a modified build of the ReXGlue SDK
+and a modified build of LLVM's libunwind. The projects named here did not make,
+check or approve the kit. Please do not report problems with it to them.
+
+WHAT WE CHANGED
+
+ReXGlue SDK, commit f160828dc5e17be9bcb54c059794009bcaeb0514 (0.13.0)
+    sdk/common/sdk-patches-v1.02/                            8 patches
+    sdk/common/sdk-provenance-v1.00/pe32-reader-v1.00.patch
+    sdk/common/ffmpeg-lgpl-v1.00/sdk-shared-ffmpeg-v1.01.patch
+        FFmpeg is built as separate shared libraries. Its own code is unchanged.
+LLVM libunwind 21.1.8
+    sdk/common/llvm-patches-v1.00/libunwind-signal-row-v1.00.patch
+Everything else is unchanged.
+
+PARTS OF THE KIT
+
+Part                                    Licence
+ReXGlue SDK libraries (partly Xenia)    BSD-3-Clause
+rexglue tool                            GPL-2.0-or-later as a whole, because it
+                                        includes the PowerPC disassembler of
+                                        GNU binutils
+FFmpeg (libavcodec, libavutil)          LGPL-2.1-or-later
+libmspack (in librexfilesystem.so)      LGPL-2.1
+SDL3                                    Zlib
+Tracy, tlsf, ExCrypt, CLI11             BSD-3-Clause
+xxHash                                  BSD-2-Clause
+glslang                                 BSD, MIT and others
+Vulkan-Headers                          Apache-2.0 and MIT
+Dear ImGui, spdlog, toml++, inja,       MIT
+SIMDe, nlohmann/json, RenderDoc
+header, VulkanMemoryAllocator,
+ProggyFonts, stb
+libc++, libc++abi, libunwind            Apache-2.0 with LLVM exception
+Clang, LLD                              Apache-2.0 with LLVM exception
+CMake                                   BSD-3-Clause, parts inside it under
+                                        their own licences
+Ninja                                   Apache-2.0
+glibc (headers, start files)            LGPL-2.1-or-later
+libgcc, libatomic                       GPL-3.0 with GCC Runtime Library
+                                        Exception 3.1
+Linux kernel headers                    GPL-2.0 with Linux-syscall-note
+libedit, libbsd, libmd                  BSD and similar
+libffi, libxml2, ncurses (libtinfo)     MIT and similar
+ICU                                     Unicode licence
+liblzma                                 public domain
+zstd                                    BSD-3-Clause
+zlib                                    Zlib
+
+CMake holds OpenSSL. This product includes software developed by the OpenSSL
+Project for use in the OpenSSL Toolkit (http://www.openssl.org/). This product
+includes cryptographic software written by Eric Young (eay@cryptsoft.com).
+
+SOURCE CODE
+
+The complete source for all GPL and LGPL parts is attached to the same release:
+https://github.com/dcmpbass/remix-build-kit/releases/tag/v1.00
+
+remix-build-kit-v1.00-sdk-source.tar.xz
+    the ReXGlue SDK with all submodules (also FFmpeg and libmspack), our patches
+    and build scripts, and the source of the C++ runtime
+remix-build-kit-v1.00-ubuntu-source-gcc-12.tar    12.3.0-1ubuntu1~22.04.3
+remix-build-kit-v1.00-ubuntu-source-glibc.tar     2.35-0ubuntu3.18
+remix-build-kit-v1.00-ubuntu-source-linux.tar     5.15.0-204.214
+    the source packages of Ubuntu 22.04, unchanged
+
+You may modify the LGPL libraries for your own use and reverse engineer the kit
+to debug such changes. README.md tells how to build a changed library.

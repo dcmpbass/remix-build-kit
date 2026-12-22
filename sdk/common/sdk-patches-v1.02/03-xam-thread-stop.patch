@@ -1,0 +1,29 @@
+SDK patch v1.00: 03-xam-thread-stop
+Base: f160828dc5e17be9bcb54c059794009bcaeb0514
+Author: dcmpbass
+
+diff --git a/src/xam/xam_state.cpp b/src/xam/xam_state.cpp
+index 851e7b5e..6e6cc579 100644
+--- a/src/xam/xam_state.cpp
++++ b/src/xam/xam_state.cpp
+@@ -3,6 +3,7 @@
+ #include <atomic>
+ 
+ #include <rex/assert.h>
++#include <rex/platform/thread.h>
+ #include <rex/module.h>
+ #include <rex/logging/log_category.h>
+ #include <rex/xam/title_lifecycle.h>
+@@ -33,7 +34,11 @@ XAMState* FindCurrentXAM() {
+ 
+ XAMState& CurrentXAM() {
+   XAMState* state = FindCurrentXAM();
+-  REX_ASSERT(state != nullptr);
++  if (!state) {
++    // The title is unloading and its XAM state is gone, but this guest thread still runs (it outlived the unload's
++    // stop wait). Unwind it to its entry instead of dereferencing null.
++    throw rex::ThreadStop{};
++  }
+   return *state;
+ }
+ 

@@ -1,0 +1,44 @@
+Remix build kit v1.00 - notice
+
+This kit holds what the installers of captam_remix, kid_remix and im2_remix
+need to build a game on your own PC from your own disc. It contains no game
+code and no game data. The dcmpbass remix projects put it together.
+
+UNOFFICIAL, MODIFIED BUILD. The folder sdk/ is a modified build of the ReXGlue
+SDK, commit f160828dc5e17be9bcb54c059794009bcaeb0514 (version 0.13.0).
+libunwind.so.1 is a modified build of LLVM 21.1.8. The changes are the patch
+files in licenses/changes/. The ReXGlue, Xenia and LLVM projects did not make,
+check or approve this kit. Please do not report problems with it to them.
+
+Part                Licence                                      Text
+sdk/ libraries      BSD-3-Clause and others (ReXGlue, Xenia)     sdk/licenses/
+sdk/bin/rexglue     GPL-2.0-or-later as a whole                  sdk/bin/rexglue-COPYING.txt
+FFmpeg              LGPL-2.1-or-later (libavcodec, libavutil)    sdk/licenses/FFmpeg/
+libmspack           LGPL-2.1 (inside librexfilesystem.so)        sdk/licenses/libmspack/
+C++ runtime         Apache-2.0 with LLVM exception               licenses/llvm-runtimes.txt
+glibc               LGPL-2.1-or-later                            licenses/ubuntu/libc6.txt
+GCC parts           GPL-3 with GCC Runtime Library Exception     licenses/ubuntu/libgcc-s1.txt
+(libgcc, libatomic)
+Linux headers       GPL-2.0 with Linux-syscall-note              licenses/ubuntu/linux-libc-dev.txt
+clang, LLD          Apache-2.0 with LLVM exception               licenses/llvm-tools/
+CMake               BSD-3-Clause; parts inside it under their    licenses/cmake.txt,
+                    own licences                                 licenses/cmake-parts/
+Ninja               Apache-2.0                                   licenses/ninja.txt
+Libraries of the    see each file                                licenses/ubuntu/
+tools (tools/lib)
+The full texts of the GPL, LGPL and Apache licences are in licenses/texts/.
+
+CMake holds OpenSSL. This product includes software developed by the OpenSSL
+Project for use in the OpenSSL Toolkit (http://www.openssl.org/). This product
+includes cryptographic software written by Eric Young (eay@cryptsoft.com).
+Text: licenses/cmake-parts/openssl/LICENSE.txt
+
+SOURCE CODE. The complete source for every GPL and LGPL part is attached to the
+same release as this kit:
+  https://github.com/dcmpbass/remix-build-kit/releases/tag/v1.00
+  - the SDK with its submodules (FFmpeg and libmspack too), our patches, our
+    build scripts and the source of the C++ runtime;
+  - glibc 2.35-0ubuntu3.18, gcc-12 12.3.0-1ubuntu1~22.04.3 and
+    linux 5.15.0-204.214 as published by Ubuntu.
+KIT-CONTENTS.txt lists the packages that were used. You may modify the LGPL
+libraries for your own use and reverse engineer the kit to debug such changes.

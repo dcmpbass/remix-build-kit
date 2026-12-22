@@ -1,0 +1,20 @@
+SDK patch v1.00: 05-vulkan-stencil-transfer
+Base: f160828dc5e17be9bcb54c059794009bcaeb0514
+Author: dcmpbass
+
+diff --git a/src/gpu/xenos/vulkan/render_target_cache.cpp b/src/gpu/xenos/vulkan/render_target_cache.cpp
+index fc283ce2..0ff6c500 100644
+--- a/src/gpu/xenos/vulkan/render_target_cache.cpp
++++ b/src/gpu/xenos/vulkan/render_target_cache.cpp
+@@ -3400,6 +3400,11 @@ VkShaderModule VulkanRenderTargetCache::GetTransferShader(TransferShaderKey key)
+           }
+         } break;
+       }
++    } else if (mode.output == TransferOutput::kStencilBit && source_stencil[0] != spv::NoResult) {
++      // Depth / stencil source to a stencil bit (devices without VK_EXT_shader_stencil_export): only the stencil
++      // texture is bound (no depth texture), so `packed` must be the source stencil - otherwise it stays NoResult,
++      // the bit test below is skipped and every transferred sample gets every stencil bit (stencil 0xFF).
++      packed = source_stencil[0];
+     } else if (source_depth_float[0] != spv::NoResult) {
+       if (mode.output == TransferOutput::kDepth && dest_depth_format == source_depth_format) {
+         builder.createStore(source_depth_float[0], output_fragment_depth);

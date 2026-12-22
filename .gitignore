@@ -1,0 +1,17 @@
+# Build results and downloads never belong into this repository.
+*.tar
+*.tar.*
+*.deb
+*.zip
+*.iso
+*.xex
+*.o
+*.so
+*.so.*
+*.a
+*.part
+__pycache__/
+/downloads/
+/kit-work/
+/sdk-work/
+/remix-build-kit-*/

@@ -1,0 +1,19 @@
+This is a MODIFIED build of the rexglue tool. The dcmpbass remix projects
+changed it in December 2026. The ReXGlue project did not make or check it.
+Please do not report problems with it there.
+
+The rexglue tool includes the PowerPC disassembler of GNU binutils
+(thirdparty/disasm/ppc-dis.c), which is licensed under the GNU General Public
+License version 2 or, at your option, any later version. The rexglue tool as a
+whole is distributed under GPL 2.0 or later. The SDK libraries and the runtime
+stay under the SDK license, and titles built with the SDK do not link this code.
+
+The corresponding source of this build is the file
+remix-build-kit-v1.00-sdk-source.tar.xz at
+https://github.com/dcmpbass/remix-build-kit/releases/tag/v1.00
+It holds the original commit f160828dc5e17be9bcb54c059794009bcaeb0514 with its
+submodules, our patches and the scripts that build it. The original project is
+https://github.com/rexglue/rexglue-sdk
+
+The license text is in rexglue-COPYING.txt next to this file and in
+../licenses/disasm/COPYING.

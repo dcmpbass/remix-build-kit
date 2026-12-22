@@ -1,0 +1,19 @@
+SDK patch v1.00: 04-posix-mutant-registry-lifetime
+Base: f160828dc5e17be9bcb54c059794009bcaeb0514
+Author: dcmpbass
+
+diff --git a/src/base/threading_posix.cpp b/src/base/threading_posix.cpp
+index 4db27490..b3e01e72 100644
+--- a/src/base/threading_posix.cpp
++++ b/src/base/threading_posix.cpp
+@@ -873,7 +873,9 @@ class PosixCondition<Mutant> : public PosixConditionBase {
+   };
+ 
+   static MutantRegistry& Registry() {
+-    static MutantRegistry registry;
++    // Never destroyed: threads still running when exit() runs the static destructors walk it in AbandonOwnedBy as
++    // they finish, and a destroyed registry made them read freed memory.
++    static MutantRegistry& registry = *new MutantRegistry;
+     return registry;
+   }
+ 

@@ -1,0 +1,26 @@
+{
+  "version": "kit-v1.00",
+  "component": "FFmpeg",
+  "revision": "0604b464c7cb4ebc94940cf1f324a3b26b87717c",
+  "tree": "0d4080ea2618f948a3a12b1ab9bc8746217d3303",
+  "version_description": "n4.4-22-g0604b464c7",
+  "source_repository": "https://github.com/wmarti/FFmpeg.git",
+  "upstream_tarball": {
+    "url": "https://codeload.github.com/wmarti/FFmpeg/tar.gz/0604b464c7cb4ebc94940cf1f324a3b26b87717c",
+    "sha256": "cb05b8b2a0ea051150bd70bc98091cd1e27f92f5000b48bbfe3828b0e89d4991",
+    "status": "Identical file tree to the exact Git archive; 7,501 regular files and no member metadata differences.",
+    "filename": "ffmpeg-0604b464.provider.tar.gz",
+    "bytes": 13842847,
+    "uncompressed_tar_sha256": "7b1ec59c78d48c6bf230b69a24d95a333f7955e201c865ce0843ff979132f4cb"
+  },
+  "local_ffmpeg_source_patches": [],
+  "sdk_integration_patch": "sdk-shared-ffmpeg-v1.01.patch",
+  "sdk_overlay_directory": "thirdparty/ffmpeg-overlay",
+  "required_build_material": [
+    "The source archive of the kit release, remix-build-kit-v1.00-sdk-source.tar.xz: rexglue-sdk/ (commit in REMIX-SOURCE-COMMIT.txt, submodules in REMIX-SUBMODULES.tsv)",
+    "rexglue-sdk/thirdparty/ffmpeg-overlay with the integration patch",
+    "build/build_sdk_v1_00.sh, which runs ../bootstrap_sdk_v1_10.sh",
+    "build_ffmpeg_v1_00.sh for replacement libraries"
+  ],
+  "source_in_the_kit_source_archive": "rexglue-sdk/thirdparty/FFmpeg"
+}
